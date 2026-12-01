@@ -46,6 +46,16 @@
 
 可复算核对项 `decision`、`stations`、`dispatch_date`。
 
+### `platform_reassignment`（独立对账，不进入主流水线）
+
+登记员复核已发工单并出具改派单。旧单指令先与原留言逐条对账，不符则整张改派单冻结；再按更新后的站口索引分流：仍在册的原站口照旧派查、不另派，确认停用的旧站口指令失效；停用站口仅在替代站口核准时改派，部分核准则整单冻结等齐，避免叫错车场。
+
+输入字段 `original_note`（str）、`original_dispatches`（rows）、`platform_index`（rows）、`approved_replacements`（rows）。
+
+裁决取值 `ISSUE_REASSIGNMENT`（签发）或 `HOLD_REASSIGNMENT`（冻结，`reasons` 取 `RECONCILIATION_MISMATCH`、`REPLACEMENT_PENDING_APPROVAL`）。结果中 `query_platforms` 为可继续查询站口，`suspended_instructions` 为停用失效指令，`radio_dispatches` 以 `KEEP_QUERYING`/`REASSIGN` 区分照旧派查与改派，`pending_approvals` 为待核准旧站口。
+
+可复算核对项 `decision`、`query_platforms`、`suspended_instructions`。
+
 ## 单据与核对
 
 `rows` 是由对象组成的数组，`obj` 是键值对象，`words` 是字符串数组，`ints` 是整数数组。数值须有限。快照中的后续字段由前序模块派生。
