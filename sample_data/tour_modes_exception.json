@@ -1,0 +1,28 @@
+{
+  "message": "今天在那里丢伞",
+  "service_day": 158,
+  "cutover": 180,
+  "bus_lines": {
+    "K17": {
+      "滨江": "OUT",
+      "车场": "IN"
+    }
+  },
+  "stops": [
+    {
+      "alias": "老码头·西口",
+      "code": "P8",
+      "line": "K17",
+      "direction": "OUT",
+      "garage": "江岸"
+    },
+    {
+      "alias": "老码头",
+      "code": "P9",
+      "line": "K17",
+      "direction": "IN",
+      "garage": "东桥"
+    }
+  ],
+  "max_stations": 2
+}
